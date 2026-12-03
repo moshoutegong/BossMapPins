@@ -1,0 +1,10 @@
+## Interface: 30300
+## Title: BossMapPins
+## Notes: 在副本大地图上显示 Boss 位置图标、击杀红叉及悬停/点击名称提示 (WLK 3.3.5a / 飞升魔兽)
+## Author: B站魔兽特工
+## Version: 1.2.0
+## SavedVariables: BossMapPinsGlobalDB
+## SavedVariablesPerCharacter: BossMapPinsDB
+
+Data.lua
+Core.lua
