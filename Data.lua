@@ -46,6 +46,12 @@ NS.BossData = {
         { f = 5, x = 0.3798, y = 0.8402, zh = "哈雷肯", en = "Halycon", p = 607634, c = 10220 },
         { f = 5, x = 0.3948, y = 0.793, zh = "奴役者基兹鲁尔", en = "Gizrul the Slavener", p = 607615, c = 10268 },
         { f = 6, x = 0.5751, y = 0.6004, zh = "维姆萨拉克", en = "Overlord Wyrmthalak", p = 607737, c = 9568 },
+        -- 上层黑石塔 (Upper Blackrock Spire, 3.3.5a)
+        { f = 6, x = 0.31, y = 0.27, zh = "烈焰卫士艾博希尔", en = "Pyroguard Emberseer", c = 9816 },
+        { f = 6, x = 0.39, y = 0.39, zh = "索拉卡·火冠", en = "Solakar Flamewreath", c = 10264 },
+        { f = 7, x = 0.49, y = 0.27, zh = "大酋长雷德·黑手", en = "Warchief Rend Blackhand", c = 10429 },
+        { f = 7, x = 0.64, y = 0.32, zh = "比斯巨兽", en = "The Beast", c = 10430 },
+        { f = 7, x = 0.36, y = 0.50, zh = "达基萨斯将军", en = "General Drakkisath", c = 10363 },
     },
     ["BlackwingLair"] = { -- 黑翼之巢 (Blackwing Lair)
         { f = 1, x = 0.4193, y = 0.6024, zh = "狂野的拉佐格尔", en = "Razorgore the Untamed", p = 1379008, c = 12435 },
@@ -107,19 +113,20 @@ NS.BossData = {
     ["OnyxiasLair"] = { -- 奥妮克希亚的巢穴 (Onyxia's Lair)
         { f = 1, x = 0.6724, y = 0.3099, zh = "奥妮克希亚", en = "Onyxia", p = 1379025, c = 10184 },
     },
-    ["RazorfenDowns"] = { -- 剃刀高地 (Razorfen Downs)
-        { f = 1, x = 0.5898, y = 0.3428, zh = "阿鲁克斯", en = "Aarux", p = 607633 },
+    ["RazorfenDowns"] = { -- 剃刀高地 (Razorfen Downs, 3.3.5a)
+        { f = 1, x = 0.671, y = 0.412, zh = "图特卡什", en = "Tuten'kash", c = 7355 },
         { f = 1, x = 0.8607, y = 0.4672, zh = "火眼莫德雷斯", en = "Mordresh Fire Eye", p = 607718, c = 7357 },
-        { f = 1, x = 0.3453, y = 0.6647, zh = "麦什伦", en = "Mushlump", p = 1064178 },
-        { f = 1, x = 0.4301, y = 0.6272, zh = "亡语者布莱克松", en = "Death Speaker Blackthorn", p = 607584 },
+        { f = 1, x = 0.385, y = 0.452, zh = "暴食者", en = "Glutton", c = 8567 },
         { f = 1, x = 0.4551, y = 0.5823, zh = "寒冰之王亚门纳尔", en = "Amnennar the Coldbringer", p = 607537, c = 7358 },
     },
-    ["RazorfenKraul"] = { -- 剃刀沼泽 (Razorfen Kraul)
-        { f = 1, x = 0.8073, y = 0.5172, zh = "猎手布塔斯克", en = "Hunter Bonetusk", p = 607531 },
-        { f = 1, x = 0.8723, y = 0.4108, zh = "鲁古格", en = "Roogug", p = 607760, c = 6168 },
-        { f = 1, x = 0.5749, y = 0.306, zh = "督军拉姆塔斯", en = "Warlord Ramtusk", p = 607736 },
-        { f = 1, x = 0.0894, y = 0.5484, zh = "盲眼猎手格罗亚特", en = "Groyat, the Blind Hunter", p = 1064175, u = { "盲眼猎手", "Blind Hunter" }, c = 4425 },
-        { f = 1, x = 0.2196, y = 0.3117, zh = "卡尔加·刺肋", en = "Charlga Razorflank", p = 607563, c = 4421 },
+    ["RazorfenKraul"] = { -- 剃刀沼泽 (Razorfen Kraul, 3.3.5a)
+        { f = 1, x = 0.65, y = 0.48, zh = "鲁古格", en = "Roogug", p = 607760, c = 6168 },
+        { f = 1, x = 0.81, y = 0.53, zh = "阿格姆", en = "Aggem Thorncurse", c = 4424 },
+        { f = 1, x = 0.88, y = 0.41, zh = "亡语者贾格巴", en = "Death Speaker Jargba", c = 4428 },
+        { f = 1, x = 0.56, y = 0.30, zh = "主宰拉姆塔斯", en = "Overlord Ramtusk", c = 4420 },
+        { f = 1, x = 0.09, y = 0.68, zh = "暴怒的阿迦赛罗斯", en = "Agathelos the Raging", c = 4422 },
+        { f = 1, x = 0.11, y = 0.31, zh = "盲眼猎手", en = "Blind Hunter", p = 1064175, u = { "盲眼猎手", "Blind Hunter" }, c = 4425 },
+        { f = 1, x = 0.22, y = 0.31, zh = "卡尔加·刺肋", en = "Charlga Razorflank", p = 607563, c = 4421 },
     },
     ["RuinsofAhnQiraj"] = { -- 安其拉废墟 (Ruins of Ahn'Qiraj)
         { f = 0, x = 0.5635, y = 0.3574, zh = "库林纳克斯", en = "Kurinnaxx", p = 1385749, c = 15348 },
@@ -129,22 +136,54 @@ NS.BossData = {
         { f = 0, x = 0.6168, y = 0.9051, zh = "狩猎者阿亚米斯", en = "Ayamiss the Hunter", p = 1385718, c = 15369 },
         { f = 0, x = 0.4291, y = 0.6959, zh = "无疤者奥斯里安", en = "Ossirian the Unscarred", p = 1385759, c = 15339 },
     },
-    ["ScarletCathedral"] = { -- 血色修道院 (Scarlet Monastery)
-        { f = 1, x = 0.262, y = 0.4563, zh = "裂魂者萨尔诺斯", en = "Thalnos the Soulrender", p = 630853 },
-        { f = 2, x = 0.494, y = 0.5241, zh = "科洛夫修士", en = "Brother Korloff", p = 630818 },
-        { f = 2, x = 0.491, y = 0.8042, zh = "大检察官怀特迈恩", en = "High Inquisitor Whitemane", p = 607643, c = { 3977, 109900, 111337 } },
+    ["ScarletMonastery"] = { -- 血色修道院四区 (Scarlet Monastery, 3.3.5a)
+        -- 1: 墓地 (Graveyard)
+        { f = 1, x = 0.72, y = 0.60, zh = "审讯员韦沙斯", en = "Interrogator Vishas", c = 3983 },
+        { f = 1, x = 0.24, y = 0.56, zh = "血法师萨尔诺斯", en = "Bloodmage Thalnos", c = 4543 },
+        -- 2: 图书馆 (Library)
+        { f = 2, x = 0.30, y = 0.85, zh = "驯犬者洛克希", en = "Houndmaster Loksey", c = 3974 },
+        { f = 2, x = 0.83, y = 0.77, zh = "奥法师杜安", en = "Arcanist Doan", c = 6487 },
+        -- 3: 军械库 (Armory)
+        { f = 3, x = 0.79, y = 0.11, zh = "赫洛德", en = "Herod", c = 3975 },
+        -- 4: 大教堂 (Cathedral)
+        { f = 4, x = 0.56, y = 0.26, zh = "大检察官法尔班克斯", en = "High Inquisitor Fairbanks", c = 4542 },
+        { f = 4, x = 0.49, y = 0.29, zh = "血色十字军指挥官莫格莱尼", en = "Scarlet Commander Mograine", c = 3976 },
+        { f = 4, x = 0.48, y = 0.17, zh = "大检察官怀特迈恩", en = "High Inquisitor Whitemane", p = 607643, c = { 3977, 109900, 111337 } },
     },
-    ["ScarletHalls"] = { -- 血色大厅 (Scarlet Halls)
-        { f = 1, x = 0.548, y = 0.2882, zh = "驯犬者布兰恩", en = "Houndmaster Braun", p = 630833 },
-        { f = 2, x = 0.6188, y = 0.4477, zh = "武器大师哈兰", en = "Armsmaster Harlan", p = 630816 },
-        { f = 2, x = 0.3938, y = 0.1563, zh = "织焰者孔格勒", en = "Flameweaver Koegler", p = 630825 },
+    ["Scholomance"] = { -- 通灵学院 (Scholomance, 3.3.5a)
+        { f = 1, x = 0.82, y = 0.46, zh = "基尔图诺斯的卫士", en = "Blood Steward of Kirtonos", c = 14861 },
+        { f = 2, x = 0.49, y = 0.12, zh = "传令官基尔图诺斯", en = "Kirtonos the Herald", c = 10506 },
+        { f = 2, x = 0.49, y = 0.66, zh = "马杜克·布莱克波尔 / 维克图斯", en = "Marduk Blackpool", u = { "维克图斯", "Vectus" }, c = { 10433, 10432 } },
+        { f = 3, x = 0.54, y = 0.15, zh = "詹迪斯·巴罗夫", en = "Jandice Barov", p = 607666, c = 10503 },
+        { f = 3, x = 0.33, y = 0.65, zh = "血骨傀儡", en = "Rattlegore", p = 607755, c = 11622 },
+        { f = 3, x = 0.73, y = 0.79, zh = "讲师玛丽希亚", en = "Instructor Malicia", c = 10505 },
+        { f = 3, x = 0.89, y = 0.46, zh = "瑟尔林·卡斯迪诺夫教授", en = "Doctor Theolen Krastinov", c = 11261 },
+        { f = 3, x = 0.73, y = 0.24, zh = "博学者普克尔特", en = "Lorekeeper Polkelt", c = 10901 },
+        { f = 3, x = 0.73, y = 0.47, zh = "黑暗院长加丁", en = "Darkmaster Gandling", p = 607582, c = 1853 },
+        { f = 4, x = 0.41, y = 0.82, zh = "莱斯·霜语", en = "Ras Frostwhisper", c = 10508 },
+        { f = 4, x = 0.67, y = 0.49, zh = "拉文尼亚", en = "The Ravenian", c = 10507 },
+        { f = 4, x = 0.79, y = 0.30, zh = "阿雷克斯·巴罗夫", en = "Lord Alexei Barov", c = 10504 },
+        { f = 4, x = 0.67, y = 0.16, zh = "伊露希亚·巴罗夫", en = "Lady Illucia Barov", c = 10502 },
+        { f = 4, x = 0.67, y = 0.30, zh = "黑暗院长加丁", en = "Darkmaster Gandling", p = 607582, c = 1853 },
     },
-    ["Scholomance"] = { -- 通灵学院 (Scholomance)
-        { f = 1, x = 0.6529, y = 0.6041, zh = "指导者寒心", en = "Instructor Chillheart", p = 630835 },
-        { f = 2, x = 0.5997, y = 0.1831, zh = "詹迪斯·巴罗夫", en = "Jandice Barov", p = 607666, c = 10503 },
-        { f = 2, x = 0.4844, y = 0.2618, zh = "血骨傀儡", en = "Rattlegore", p = 607755, c = 11622 },
-        { f = 2, x = 0.5183, y = 0.4709, zh = "莉莉安·沃斯", en = "Lilian Voss", p = 630838, c = { 102649, 117477, 118620 } },
-        { f = 4, x = 0.5011, y = 0.3262, zh = "黑暗院长加丁", en = "Darkmaster Gandling", p = 607582, c = 1853 },
+    ["ZulGurub"] = { -- 祖尔格拉布 (Zul'Gurub, 3.3.5a)
+        { f = 1, x = 0.40, y = 0.73, zh = "高阶祭司耶克里克", en = "High Priestess Jeklik", c = 14517 },
+        { f = 1, x = 0.51, y = 0.54, zh = "高阶祭司温诺希斯", en = "High Priest Venoxis", c = 14507 },
+        { f = 1, x = 0.48, y = 0.78, zh = "高阶祭司玛尔里", en = "High Priestess Mar'li", c = 14510 },
+        { f = 1, x = 0.62, y = 0.68, zh = "血领主曼多基尔", en = "Bloodlord Mandokir", c = 11382 },
+        { f = 1, x = 0.57, y = 0.36, zh = "加兹兰卡", en = "Gahz'ranka", c = 15114 },
+        { f = 1, x = 0.62, y = 0.35, zh = "高阶祭司塞卡尔", en = "High Priest Thekal", c = 14509 },
+        { f = 1, x = 0.48, y = 0.22, zh = "高阶祭司娅尔罗", en = "High Priestess Arlokk", c = 14515 },
+        { f = 1, x = 0.32, y = 0.25, zh = "妖术师金度", en = "Jin'do the Hexxer", c = 11380 },
+        { f = 1, x = 0.50, y = 0.37, zh = "哈卡", en = "Hakkar", c = 14834 },
+    },
+    ["ZulAman"] = { -- 祖阿曼 (Zul'Aman, 3.3.5a)
+        { f = 1, x = 0.41, y = 0.74, zh = "纳洛拉克", en = "Nalorakk", c = 23576 },
+        { f = 1, x = 0.35, y = 0.23, zh = "埃基尔松", en = "Akil'zon", c = 23574 },
+        { f = 1, x = 0.56, y = 0.71, zh = "加亚莱", en = "Jan'alai", c = 23578 },
+        { f = 1, x = 0.58, y = 0.24, zh = "哈尔拉兹", en = "Halazzi", c = 23577 },
+        { f = 1, x = 0.72, y = 0.54, zh = "妖术领主玛拉卡斯", en = "Hex Lord Malacrass", c = 24239 },
+        { f = 1, x = 0.91, y = 0.54, zh = "祖尔金", en = "Zul'jin", c = 23863 },
     },
     ["Stratholme"] = { -- 斯坦索姆 (Stratholme)
         { f = 1, x = 0.6052, y = 0.3135, zh = "弗雷斯特恩", en = "Hearthsinger Forresten", p = 607637, c = 10558 },

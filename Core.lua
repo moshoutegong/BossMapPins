@@ -391,6 +391,18 @@ local function ScanUnitForCustomBoss(unit)
     if id2 then seenCustomBosses[id2] = name end
 end
 
+-- Optional AtlasLoot integration helper (safe when AtlasLoot is not installed)
+local function GetAtlasLootAddon()
+    if not _G.LibStub then return nil end
+    local ace = _G.LibStub("AceAddon-3.0", true)
+    if not ace then return nil end
+    local al = ace:GetAddon("AtlasLoot", true)
+    if al and al.OpenBossLoot then
+        return al
+    end
+    return nil
+end
+
 -- Hover tooltip using our dedicated BossMapPinsTooltip
 local function ShowPinTooltip(pin)
     local boss = pin.bossData
@@ -414,10 +426,21 @@ local function ShowPinTooltip(pin)
     else
         t:AddLine("状态：未击杀", 0.25, 1, 0.25)
     end
+    local hasAL = GetAtlasLootAddon() ~= nil
     if pin.isCustom then
-        t:AddLine("左键：固定名称  右键：切红叉  Alt+右键：删除收录", 0.55, 0.55, 0.55)
+        if hasAL then
+            t:AddLine("左键：查看掉落  Shift+左键：固定名称", 0.45, 0.85, 1)
+            t:AddLine("右键：切红叉  Alt+右键：删除收录", 0.55, 0.55, 0.55)
+        else
+            t:AddLine("左键：固定名称  右键：切红叉  Alt+右键：删除收录", 0.55, 0.55, 0.55)
+        end
     else
-        t:AddLine("左键：固定/隐藏名称  右键：切换击杀红叉", 0.55, 0.55, 0.55)
+        if hasAL then
+            t:AddLine("左键：查看掉落  右键：切换击杀红叉", 0.45, 0.85, 1)
+            t:AddLine("Shift+左键：固定/隐藏名称", 0.55, 0.55, 0.55)
+        else
+            t:AddLine("左键：固定/隐藏名称  右键：切换击杀红叉", 0.55, 0.55, 0.55)
+        end
     end
     t:Show()
 end
@@ -565,6 +588,14 @@ local function GetOrCreatePin(idx)
             UpdatePinVisual(self)
             ShowPinTooltip(self)
         elseif button == "LeftButton" then
+            local al = (not IsShiftKeyDown()) and GetAtlasLootAddon() or nil
+            if al and self.bossData then
+                local opened = al:OpenBossLoot(self.bossData.c, self.bossData.en or self.bossData.zh, self.mapKey)
+                if opened then
+                    HidePinTooltip()
+                    return
+                end
+            end
             if self.labelFrame:IsShown() then
                 self.labelFrame:Hide()
             else
@@ -907,6 +938,84 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
         end
     end
 end)
+
+-- Public read-only API for AtlasLoot map integration (portraits & kill status)
+local function NormalizeLookupName(name)
+    if type(name) ~= "string" then return nil end
+    local s = name:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+    s = s:gsub("%s*<[^>]+>", "")
+    s = s:gsub("%s*%b()", "")
+    s = s:gsub("^%s+", ""):gsub("%s+$", "")
+    return string.lower(s)
+end
+
+BossMapPinsAPI = BossMapPinsAPI or {}
+function BossMapPinsAPI.FindBossInfo(mapName, bossName)
+    local target = NormalizeLookupName(bossName)
+    if not target or target == "" then return nil end
+
+    local function matchInMap(mKey, list)
+        if not list then return nil end
+        for idx = 1, #list do
+            local entry = list[idx]
+            local enNorm = NormalizeLookupName(entry.en)
+            local zhNorm = NormalizeLookupName(entry.zh)
+            local matched = (enNorm and (enNorm == target or enNorm:find(target, 1, true) or target:find(enNorm, 1, true)))
+                or (zhNorm and zhNorm == target)
+            if not matched and type(entry.u) == "table" then
+                for j = 1, #entry.u do
+                    local uNorm = NormalizeLookupName(entry.u[j])
+                    if uNorm and uNorm == target then
+                        matched = true
+                        break
+                    end
+                end
+            end
+            if matched then
+                return {
+                    portrait = entry.p,
+                    npcID = entry.c,
+                    killed = IsBossKilled(mKey, idx),
+                    mapKey = mKey,
+                    bossKey = idx,
+                    zh = entry.zh,
+                    en = entry.en,
+                }
+            end
+        end
+        return nil
+    end
+
+    if mapName and mapName ~= "" then
+        local lower = BossDataLower[string.lower(mapName)]
+        if lower then
+            local hit = matchInMap(lower.key, lower.list)
+            if hit then return hit end
+        end
+    end
+
+    -- Exact name fallback across all maps (handles AtlasLoot mapName aliases like AhnQiraj / TempleofAQ)
+    for mKey, list in pairs(BossData) do
+        for idx = 1, #list do
+            local entry = list[idx]
+            local enNorm = NormalizeLookupName(entry.en)
+            local zhNorm = NormalizeLookupName(entry.zh)
+            if (enNorm and enNorm == target) or (zhNorm and zhNorm == target) then
+                return {
+                    portrait = entry.p,
+                    npcID = entry.c,
+                    killed = IsBossKilled(mKey, idx),
+                    mapKey = mKey,
+                    bossKey = idx,
+                    zh = entry.zh,
+                    en = entry.en,
+                }
+            end
+        end
+    end
+
+    return nil
+end
 
 -- Minimal slash command: /bmp reset
 SLASH_BOSSMAPPINS1 = "/bmp"
